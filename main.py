@@ -12,23 +12,40 @@ def ejercicio1():
     if request.method == 'POST':
         nombre = request.form['nombre']
         edad = int(request.form['edad'])
-        if edad >= 18:
-            resultado = f"Hola {nombre}, eres mayor de edad."
+        cantidad = int(request.form['cantidad'])
+
+        total_sin_descuento = cantidad * 9000
+
+        if 18 <= edad <= 30:
+            descuento = 0.15
+        elif edad > 30:
+            descuento = 0.25
         else:
-            resultado = f"Hola {nombre}, eres menor de edad."
+            descuento = 0
+
+        total_con_descuento = total_sin_descuento * (1 - descuento)
+
+        resultado = {
+            'nombre': nombre,
+            'total_sin': total_sin_descuento,
+            'total_con': int(total_con_descuento)
+        }
     return render_template('ejercicio1.html', resultado=resultado)
 
 @app.route('/ejercicio2', methods=['GET', 'POST'])
 def ejercicio2():
-    resultado = None
+    mensaje = None
     if request.method == 'POST':
-        n1 = float(request.form['n1'])
-        n2 = float(request.form['n2'])
-        n3 = float(request.form['n3'])
-        promedio = (n1 + n2 + n3) / 3
-        estado = "Aprobado" if promedio >= 4.0 else "Reprobado"
-        resultado = f"Promedio: {promedio:.1f} - {estado}"
-    return render_template('ejercicio2.html', resultado=resultado)
+        usuario = request.form['usuario']
+        password = request.form['password']
+
+        if usuario == 'juan' and password == 'admin':
+            mensaje = 'Bienvenido administrador juan'
+        elif usuario == 'pepe' and password == 'user':
+            mensaje = 'Bienvenido usuario pepe'
+        else:
+            mensaje = 'Usuario o contraseña incorrectos'
+    return render_template('ejercicio2.html', mensaje=mensaje)
 
 if __name__ == '__main__':
     app.run(debug=True)

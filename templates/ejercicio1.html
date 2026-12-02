@@ -2,14 +2,21 @@
 <html>
 <head><title>Ejercicio 1</title></head>
 <body>
-<h1>Ejercicio 1</h1>
+<h1>Compra de Pintura</h1>
 <form method="POST">
-  Nombre: <input type="text" name="nombre" required><br><br>
-  Edad: <input type="number" name="edad" required><br><br>
-  <button type="submit">Enviar</button>
+  <label>Nombre:</label><br>
+  <input type="text" name="nombre" required><br><br>
+  <label>Edad:</label><br>
+  <input type="number" name="edad" required><br><br>
+  <label>Cantidad de tarros de pintura:</label><br>
+  <input type="number" name="cantidad" required><br><br>
+  <button type="submit">Calcular</button>
 </form>
+
 {% if resultado %}
-  <h3>{{ resultado }}</h3>
+  <p>Nombre: {{ resultado.nombre }}</p>
+  <p>Total sin descuento: ${{ resultado.total_sin }}</p>
+  <p>Total a pagar con descuento: ${{ resultado.total_con }}</p>
 {% endif %}
 <br><a href="/">Volver</a>
 </body>
